@@ -3,35 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>3D Architectural Viewer — Bathroom &amp; Backyard</title>
+  <title>3D Viewer — Choose Language &amp; Model</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --card: #ffffff;
-      --card-muted: #f8fafc;
+      --muted-bg: #f8fafc;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
       --primary: #0f766e;
-      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-text: #0f766e;
       --primary-fg: #ffffff;
-      --accent-soft: #ccfbf1;
-      --accent-text: #0f766e;
-      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14);
     }
     body.dark {
       --bg: #0f172a;
       --card: #1e293b;
-      --card-muted: #0b1222;
+      --muted-bg: #0b1222;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #14b8a6;
-      --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-text: #5eead4;
       --primary-fg: #042f2e;
-      --accent-soft: rgba(20, 184, 166, 0.16);
-      --accent-text: #5eead4;
-      --shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; }
     body {
@@ -42,80 +38,54 @@
       background: var(--bg);
       color: var(--text);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+      padding: 16px;
       -webkit-tap-highlight-color: transparent;
     }
-    .shell {
+    .card {
       width: 100%;
-      max-width: 720px;
+      max-width: 520px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14);
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
-    .header {
+    .top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      margin-bottom: 8px;
+      gap: 10px;
     }
     h1 {
       margin: 0;
-      font-size: 22px;
-      line-height: 1.25;
+      font-size: 21px;
       font-weight: 750;
-    }
-    .sub {
-      margin: 6px 0 0;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--muted);
+      line-height: 1.25;
     }
     .theme-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--card-muted);
+      background: var(--muted-bg);
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12.5px;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
       touch-action: manipulation;
     }
-    .theme-btn:hover { border-color: var(--primary); }
-
-    .section-label {
-      font-size: 12px;
+    .step-label {
+      font-size: 13px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 8px;
-      display: block;
+      margin: 0 0 8px;
     }
-
-    /* Language Selector */
-    .lang-grid {
+    .lang-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -123,444 +93,179 @@
     .lang-btn {
       appearance: none;
       border: 2px solid var(--border);
-      background: var(--card-muted);
+      background: var(--muted-bg);
       color: var(--text);
       border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
-      touch-action: manipulation;
-    }
-    .lang-btn:active { transform: scale(0.99); }
-    .lang-btn .name {
+      padding: 12px;
       font-size: 15px;
       font-weight: 700;
-      display: block;
-    }
-    .lang-btn .hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-    }
-    .lang-btn .radio {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .lang-btn.active {
       border-color: var(--primary);
-      background: var(--accent-soft);
+      background: var(--primary-soft);
+      color: var(--primary-text);
     }
-    .lang-btn.active .radio {
-      border-color: var(--primary);
-      background: var(--primary);
-    }
-    .lang-btn.active .radio::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--primary-fg);
-    }
-
-    /* Model Cards */
-    .model-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .options {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
-    .model-card {
-      appearance: none;
-      border: 2px solid var(--border);
-      background: var(--card-muted);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: left;
-      cursor: pointer;
+    .option-btn {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--muted-bg);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
       touch-action: manipulation;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
-    .model-card:hover { border-color: var(--primary); }
-    .model-card:active { transform: scale(0.99); }
-    .model-card.active {
+    .option-btn:hover {
       border-color: var(--primary);
       background: var(--card);
-      box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    .model-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .model-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .model-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .model-title {
-      font-size: 16px;
-      font-weight: 750;
-      margin: 0;
-    }
-    .model-desc {
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--muted);
-      margin: 0;
-    }
-    .model-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-    .spec-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    /* Action CTA */
-    .cta-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .open-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
+    .option-btn:active { transform: scale(0.99); }
+    .option-btn.primary {
+      border-color: var(--primary);
       background: var(--primary);
       color: var(--primary-fg);
-      font-size: 15.5px;
+    }
+    .option-title {
+      font-size: 17px;
       font-weight: 750;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-      touch-action: manipulation;
+      display: block;
     }
-    .open-btn:hover { background: var(--primary-hover); }
-    .open-btn:active { transform: scale(0.99); }
-
-    .route-preview {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, monospace;
+    .option-sub {
+      font-size: 13px;
+      opacity: 0.85;
+      display: block;
+      margin-top: 3px;
     }
-
-    /* Quick Direct Links */
-    .quick-links {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .arrow {
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .quick-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card-muted);
-      color: var(--text);
-      text-decoration: none;
+    .hint {
+      margin: 0;
       font-size: 12.5px;
-      font-weight: 600;
-      touch-action: manipulation;
-    }
-    .quick-link:hover {
-      border-color: var(--primary);
-      color: var(--accent-text);
-    }
-    .quick-link code {
-      font-size: 11px;
       color: var(--muted);
-      font-weight: 500;
-    }
-
-    @media (max-width: 600px) {
-      .shell { padding: 18px 16px; gap: 16px; border-radius: 16px; }
-      h1 { font-size: 19px; }
-      .model-grid { grid-template-columns: 1fr; }
-      .quick-grid { grid-template-columns: 1fr; }
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <div class="header">
-      <div>
-        <span id="txt-eyebrow" class="eyebrow">Interactive 3D Blueprints · REV 05 &amp; REV 06</span>
-        <h1 id="txt-title">Choose Your 3D View &amp; Language</h1>
-        <p id="txt-sub" class="sub">Select your preferred language and architectural model below to open the interactive 3D viewer.</p>
-      </div>
+  <main class="card">
+    <div class="top">
+      <h1 id="txt-heading">3D Layout Viewer</h1>
       <button id="btn-theme" class="theme-btn" type="button">Theme</button>
     </div>
 
-    <!-- Step 1: Language -->
-    <section>
-      <span id="txt-step1" class="section-label">1. Select Language / ભાષા પસંદ કરો</span>
-      <div class="lang-grid">
-        <button type="button" class="lang-btn active" data-lang="en">
-          <span>
-            <span class="name">English</span>
-            <span class="hint">English labels &amp; controls</span>
-          </span>
-          <span class="radio"></span>
-        </button>
-        <button type="button" class="lang-btn" data-lang="gu">
-          <span>
-            <span class="name">ગુજરાતી</span>
-            <span class="hint">ગુજરાતી મેનૂ અને માહિતી</span>
-          </span>
-          <span class="radio"></span>
-        </button>
+    <div>
+      <p id="txt-step1" class="step-label">Step 1 — Pick a language</p>
+      <div class="lang-row">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="gu">ગુજરાતી</button>
       </div>
-    </section>
-
-    <!-- Step 2: Model -->
-    <section>
-      <span id="txt-step2" class="section-label">2. Select 3D Model</span>
-      <div class="model-grid">
-        <button type="button" class="model-card active" data-model="backyard">
-          <div class="model-top">
-            <div class="model-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="M9 4v7M15 4v7M3 11h18"/>
-              </svg>
-            </div>
-            <span class="model-badge">REV 06 · 30' × 25'</span>
-          </div>
-          <h2 id="txt-m-backyard-title" class="model-title">Full Backyard</h2>
-          <p id="txt-m-backyard-desc" class="model-desc">
-            Complete site layout with Bath A, mirrored Bath B, Central Outdoor Utility (sink, bucket/hose taps, drain) &amp; 29' Courtyard.
-          </p>
-          <div class="model-specs">
-            <span id="txt-spec-b1" class="spec-pill">Bath A + B</span>
-            <span id="txt-spec-b2" class="spec-pill">Utility + Sink</span>
-            <span id="txt-spec-b3" class="spec-pill">29' Courtyard</span>
-          </div>
-        </button>
-
-        <button type="button" class="model-card" data-model="bathroom">
-          <div class="model-top">
-            <div class="model-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4Z"/>
-                <path d="M6 12V5a2 2 0 0 1 2-2h3v2.25"/>
-              </svg>
-            </div>
-            <span class="model-badge">REV 05 · 9' × 6'</span>
-          </div>
-          <h2 id="txt-m-bath-title" class="model-title">Single Bathroom</h2>
-          <p id="txt-m-bath-desc" class="model-desc">
-            Close-up interior 3D walkthrough of a single bathroom: wall marble switcher, sliding curtain, shower, WC, sink &amp; SW-01/02 lights.
-          </p>
-          <div class="model-specs">
-            <span id="txt-spec-s1" class="spec-pill">108" × 72" Clear</span>
-            <span id="txt-spec-s2" class="spec-pill">4 Marble Tiles</span>
-            <span id="txt-spec-s3" class="spec-pill">Door &amp; Curtain</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- Primary Route CTA -->
-    <div class="cta-row">
-      <a id="open-cta" href="./backyard/" class="open-btn">
-        <span id="txt-cta">Open Full Backyard (English)</span>
-        <span aria-hidden="true">→</span>
-      </a>
-      <div id="route-preview" class="route-preview">Route: ./backyard/</div>
     </div>
 
-    <!-- Direct Links for Bookmarking / Sharing -->
-    <div class="quick-links">
-      <span id="txt-quick" class="section-label">Direct Share Links</span>
-      <div class="quick-grid">
-        <a href="./backyard/" class="quick-link">
-          <span id="ql-by-en">Full Backyard (English)</span>
-          <code>/backyard</code>
+    <div>
+      <p id="txt-step2" class="step-label">Step 2 — Tap a 3D model to open</p>
+      <div class="options">
+        <a id="link-backyard" href="./backyard/" class="option-btn primary">
+          <span>
+            <span id="txt-by-title" class="option-title">Full Backyard (30' × 25')</span>
+            <span id="txt-by-sub" class="option-sub">Bath A + Utility + Bath B + Courtyard</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a href="./backyard/gujarati/" class="quick-link">
-          <span id="ql-by-gu">આખું બેકયાર્ડ (ગુજરાતી)</span>
-          <code>/backyard/gujarati</code>
-        </a>
-        <a href="./bathroom/" class="quick-link">
-          <span id="ql-sb-en">Single Bathroom (English)</span>
-          <code>/bathroom</code>
-        </a>
-        <a href="./gujarati/" class="quick-link">
-          <span id="ql-sb-gu">સિંગલ બાથરૂમ (ગુજરાતી)</span>
-          <code>/gujarati</code>
+
+        <a id="link-bathroom" href="./bathroom/" class="option-btn">
+          <span>
+            <span id="txt-sb-title" class="option-title">Single Bathroom (9' × 6')</span>
+            <span id="txt-sb-sub" class="option-sub">Close-up interior + tile designs</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
+
+    <p id="txt-hint" class="hint">Choose English or ગુજરાતી above, then tap either box.</p>
   </main>
 
   <script>
-    const ROUTES = {
-      backyard: { en: './backyard/', gu: './backyard/gujarati/' },
-      bathroom: { en: './bathroom/', gu: './gujarati/' },
-    };
-
     const COPY = {
       en: {
-        eyebrow: 'Interactive 3D Blueprints · REV 05 & REV 06',
-        title: 'Choose Your 3D View & Language',
-        sub: 'Select your preferred language and architectural model below to open the interactive 3D viewer.',
-        step1: '1. Select Language / ભાષા પસંદ કરો',
-        step2: '2. Select 3D Model',
-        byTitle: 'Full Backyard',
-        byDesc: "Complete site layout with Bath A, mirrored Bath B, Central Outdoor Utility (sink, bucket/hose taps, drain) & 29' Courtyard.",
-        bySpecs: ['Bath A + B', 'Utility + Sink', "29' Courtyard"],
-        sbTitle: 'Single Bathroom',
-        sbDesc: 'Close-up interior 3D walkthrough of a single bathroom: wall marble switcher, sliding curtain, shower, WC, sink & SW-01/02 lights.',
-        sbSpecs: ['108" × 72" Clear', '4 Marble Tiles', 'Door & Curtain'],
-        ctaBackyard: 'Open Full Backyard (English)',
-        ctaBathroom: 'Open Single Bathroom (English)',
-        routeLabel: 'Route:',
-        quick: 'Direct Share Links',
+        heading: '3D Layout Viewer',
+        step1: 'Step 1 — Pick a language',
+        step2: 'Step 2 — Tap a 3D model to open',
+        byTitle: "Full Backyard (30' × 25')",
+        bySub: 'Bath A + Utility Basin + Bath B + Courtyard',
+        byHref: './backyard/',
+        sbTitle: "Single Bathroom (9' × 6')",
+        sbSub: 'Close-up interior + marble tile switcher',
+        sbHref: './bathroom/',
+        hint: 'Pick your language first, then tap one of the two boxes above.',
         theme: 'Theme',
       },
       gu: {
-        eyebrow: 'ઇન્ટરેક્ટિવ 3D બ્લુપ્રિન્ટ્સ · REV 05 અને REV 06',
-        title: 'તમારું 3D મોડેલ અને ભાષા પસંદ કરો',
-        sub: 'ઇન્ટરેક્ટિવ 3D વ્યૂઅર ખોલવા માટે નીચે ભાષા અને મોડેલ પસંદ કરો.',
-        step1: '1. ભાષા પસંદ કરો / Select Language',
-        step2: '2. 3D મોડેલ પસંદ કરો',
-        byTitle: 'આખું બેકયાર્ડ',
-        byDesc: "સંપૂર્ણ લેઆઉટ: બાથ A, મિરર્ડ બાથ B, વચ્ચેનું આઉટડોર યુટિલિટી (સિંક, બાલ્દી/હોઝ નળ, ડ્રેઇન) અને 29' આંગણું.",
-        bySpecs: ['બાથ A + B', 'યુટિલિટી + સિંક', "29' આંગણું"],
-        sbTitle: 'સિંગલ બાથરૂમ',
-        sbDesc: 'એક બાથરૂમનો અંદરનો 3D વ્યૂ: 4 માર્બલ ટાઇલ ડિઝાઇન, શાવર પડદો, WC, સિંક અને SW-01/02 લાઇટ સ્વીચ.',
-        sbSpecs: ['108" × 72" ચોખ્ખું', '4 માર્બલ ટાઇલ્સ', 'દરવાજો અને પડદો'],
-        ctaBackyard: 'આખું બેકયાર્ડ ખોલો (ગુજરાતી)',
-        ctaBathroom: 'સિંગલ બાથરૂમ ખોલો (ગુજરાતી)',
-        routeLabel: 'લિંક:',
-        quick: 'ડાયરેક્ટ શેર લિંક્સ',
+        heading: '3D મોડેલ વ્યૂઅર',
+        step1: 'પગલું 1 — ભાષા પસંદ કરો',
+        step2: 'પગલું 2 — ખોલવા માટે નીચેનામાંથી એક દબાવો',
+        byTitle: "આખું બેકયાર્ડ (30' × 25')",
+        bySub: 'બાથ A + યુટિલિટી બેસિન + બાથ B + આંગણું',
+        byHref: './backyard/gujarati/',
+        sbTitle: "સિંગલ બાથરૂમ (9' × 6')",
+        sbSub: 'અંદરનો વ્યૂ + માર્બલ ટાઇલ ડિઝાઇન',
+        sbHref: './gujarati/',
+        hint: 'પહેલા ભાષા પસંદ કરો અને પછી ઉપરના બેમાંથી એક બોક્સ દબાવો.',
         theme: 'થીમ',
       },
     };
 
-    const state = {
-      lang: 'en',
-      model: 'backyard',
-    };
-
-    // Remember previous selection nicely without overriding query param if provided
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('lang') === 'gu') state.lang = 'gu';
-    if (params.get('model') === 'bathroom') state.model = 'bathroom';
-
+    let lang = new URLSearchParams(window.location.search).get('lang') === 'gu' ? 'gu' : 'en';
     const el = (id) => document.getElementById(id);
 
-    function syncUI() {
-      const t = COPY[state.lang];
-      document.documentElement.lang = state.lang;
-
-      el('txt-eyebrow').textContent = t.eyebrow;
-      el('txt-title').textContent = t.title;
-      el('txt-sub').textContent = t.sub;
+    function sync() {
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+      el('txt-heading').textContent = t.heading;
       el('txt-step1').textContent = t.step1;
       el('txt-step2').textContent = t.step2;
-
-      el('txt-m-backyard-title').textContent = t.byTitle;
-      el('txt-m-backyard-desc').textContent = t.byDesc;
-      el('txt-spec-b1').textContent = t.bySpecs[0];
-      el('txt-spec-b2').textContent = t.bySpecs[1];
-      el('txt-spec-b3').textContent = t.bySpecs[2];
-
-      el('txt-m-bath-title').textContent = t.sbTitle;
-      el('txt-m-bath-desc').textContent = t.sbDesc;
-      el('txt-spec-s1').textContent = t.sbSpecs[0];
-      el('txt-spec-s2').textContent = t.sbSpecs[1];
-      el('txt-spec-s3').textContent = t.sbSpecs[2];
-
-      el('txt-quick').textContent = t.quick;
+      el('txt-by-title').textContent = t.byTitle;
+      el('txt-by-sub').textContent = t.bySub;
+      el('link-backyard').setAttribute('href', t.byHref);
+      el('txt-sb-title').textContent = t.sbTitle;
+      el('txt-sb-sub').textContent = t.sbSub;
+      el('link-bathroom').setAttribute('href', t.sbHref);
+      el('txt-hint').textContent = t.hint;
       el('btn-theme').textContent = t.theme;
-
-      const href = ROUTES[state.model][state.lang];
-      el('open-cta').setAttribute('href', href);
-      el('txt-cta').textContent = state.model === 'backyard' ? t.ctaBackyard : t.ctaBathroom;
-      el('route-preview').textContent = `${t.routeLabel} ${href}`;
-
       document.querySelectorAll('.lang-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.lang === state.lang);
-      });
-      document.querySelectorAll('.model-card').forEach((c) => {
-        c.classList.toggle('active', c.dataset.model === state.model);
+        b.classList.toggle('active', b.dataset.lang === lang);
       });
     }
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.lang = btn.dataset.lang;
-        syncUI();
+    document.querySelectorAll('.lang-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        lang = b.dataset.lang;
+        sync();
       });
-    });
-
-    document.querySelectorAll('.model-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        state.model = card.dataset.model;
-        syncUI();
-      });
-      // Double-click or double-tap convenience still leaves single-tap clean
     });
 
     el('btn-theme').addEventListener('click', () => {
       document.body.classList.toggle('dark');
     });
 
-    syncUI();
+    sync();
   </script>
 </body>
 </html>
