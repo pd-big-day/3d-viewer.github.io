@@ -83,7 +83,7 @@
     .row::-webkit-scrollbar { display: none; }
     .sep { color: var(--muted); opacity: 0.45; margin: 0 2px; }
     .label { color: var(--muted); font-weight: 500; white-space: nowrap; margin-right: 2px; font-size: 12px; }
-    button {
+    button, a.nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -96,11 +96,12 @@
       line-height: 1.25;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 0.15s, border-color 0.15s;
     }
-    button:hover { background: var(--secondary); }
+    button:hover, a.nav-btn:hover { background: var(--secondary); }
     button.active {
       background: var(--primary);
       color: var(--primary-fg);
@@ -185,6 +186,7 @@
     <!-- Top Controls Bar -->
     <div class="bar">
       <div class="row">
+        <a href="../" class="nav-btn" title="મુખ્ય મેનૂ">← મેનૂ</a>
         <button data-preset="iso" class="preset-btn active">3D વ્યુ</button>
         <button data-preset="top" class="preset-btn">ઉપરથી</button>
         <button data-preset="inside" class="preset-btn">અંદરથી</button>
