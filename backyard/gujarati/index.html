@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>આખું બેકયાર્ડ (30' × 25') — 3D મોડેલ (REV 06)</title>
+  <title>આખું બેકયાર્ડ (30' × 25') — 3D મોડેલ (REV 08)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -213,7 +213,7 @@
       <canvas id="hud"></canvas>
 
       <div id="room-badge" class="badge" style="display:none">
-        30' × 25' બેકયાર્ડ (બાથ A + યુટિલિટી + બાથ B) · <strong>REV 06</strong>
+        30' × 25' બેકયાર્ડ (બાથ A + યુટિલિટી + બાથ B) · <strong>REV 08</strong>
       </div>
 
       <div class="zoom-box">
@@ -260,7 +260,7 @@
 
   <script>
     // =========================================================================
-    // GLOBAL BACKYARD COORDINATES (inches, REV 06 B-06):
+    // GLOBAL BACKYARD COORDINATES (inches, REV 08 B-06):
     // wx: 0..360 (30 ft left-to-right; Bath A=0..126, Utility=126..234, Bath B=234..360)
     // wy: 0..96+ (height above common FFL datum)
     // wz: 0..300 (0 = rear boundary PDF Y=300; 90 = bathroom front PDF Y=210; 300 = house datum PDF Y=0)
@@ -308,6 +308,7 @@
       cutawayMode: 'auto',
       showRoof: false,
       doorAngle: 0,
+      wcSeatAngle: 0,
       doorGoal: 0,
       curtainOpen: true,
       curtainFactor: 0.0,
@@ -825,9 +826,9 @@
         addBathBox(full, isB, 23.5, 0, -9.2, 24.4, 78.5, 0.2, C.doorFrame, C.doorEdge);
         addBathBox(full, isB, 53.6, 0, -9.2, 54.5, 78.5, 0.2, C.doorFrame, C.doorEdge);
         addBathBox(full, isB, 23.5, 77.6, -9.2, 54.5, 78.6, 0.2, C.doorFrame, C.doorEdge);
-        // SW-01 exterior horizontal switch (u=58.5, y=48, v=-9)
-        addBathBox(full, isB, 56.2, 46.5, -9.7, 60.8, 49.5, -9.0, C.switchPlate, C.wallEdge);
-        addBathBox(full, isB, 57.7, 47.2, -10.0, 59.3, 48.8, -9.7, C.chromeDark);
+        // SW-01 interior horizontal switch (u=58.5, y=48, v=0.15 — REV 08)
+        addBathBox(full, isB, 56.2, 46.5, 0.15, 60.8, 49.5, 0.85, C.switchPlate, C.wallEdge);
+        addBathBox(full, isB, 57.7, 47.2, 0.85, 59.3, 48.8, 1.25, C.chromeDark);
         // G* Exterior geyser (u=3..19, y=48..74, v=-9.2..-17.2)
         addBathBox(full, isB, 3, 48, -17.2, 19, 74, -9.2, C.geyserBody, C.wallEdge);
         addBathCyl(full, isB, 7, 44, -13, 7, 48, -13, 0.5, 0.5, 8, C.blueCold);
@@ -934,7 +935,9 @@
         addBathCyl(full, isB, 36.5, 51, 72, 36.5, 51, 69.0, 0.6, 0.45, 8, C.chromeDark);
         addBathCyl(full, isB, 53.5, 51, 72, 53.5, 51, 69.0, 0.6, 0.45, 8, C.chromeDark);
         addBathCyl(full, isB, 36, 51, 69.0, 54, 51, 69.0, 0.45, 0.45, 8, C.chrome);
-        addBathBox(full, isB, 38, 35, 68.3, 52, 51.6, 69.7, C.towel, C.wallEdge);
+        const rt = new MeshBuilder();
+        addBathBox(rt, isB, 38, 35, 68.3, 52, 51.6, 69.7, C.towel, C.wallEdge);
+        out.rack_towel = rt.upload();
 
         // Upper rack (u=36..54, y=60..84)
         addBathBox(full, isB, 36, 60, 64.5, 36.8, 84, 71.85, C.chromeDark);
@@ -987,6 +990,10 @@
         addBathCyl(full, isB, 0.15, 15, 22.5, 1.8, 15, 22.5, 0.85, 0.55, 8, C.blueCold);
         addBathCyl(full, isB, 0.15, 19, 19.5, 3.5, 19, 19.5, 1.1, 0.85, 10, C.chromeDark);
         addBathCyl(full, isB, 0.15, 12, 66.0, 2.2, 12, 66.0, 0.9, 0.55, 8, C.chromeDark);
+        // TH-01* Hand towel ring on W-4 (v=4.5" from W-1, H=48", 6" ring — REV 08)
+        addBathCyl(full, isB, 0.15, 48, 4.5, 1.2, 48, 4.5, 0.75, 0.65, 10, C.chromeDark);
+        addBathCyl(full, isB, 1.05, 45.0, 4.5, 1.45, 45.0, 4.5, 3.0, 3.0, 16, C.chrome);
+        addBathBox(full, isB, 1.25, 39.2, 2.3, 2.05, 45.0, 6.7, C.towel, C.wallEdge);
         out.w4_full = full.upload();
 
         const eLight = new MeshBuilder();
@@ -1029,9 +1036,15 @@
         addBathCyl(fix, isB, 4.8, 31.6, 54.0, 4.8, 32.0, 54.0, 1.1, 1.1, 12, C.chrome);
         addBathCyl(fix, isB, 19.5, 11.5, 54.0, 19.5, 16.5, 54.0, 6.4, 7.6, 16, C.porcelain);
         addBathBox(fix, isB, 9.0, 12.0, 46.8, 19.5, 16.5, 61.2, C.porcelain, C.wallEdge);
-        addBathCyl(fix, isB, 19.5, 16.5, 54.0, 19.5, 17.8, 54.0, 7.4, 7.1, 16, C.porcShade);
-        addBathBox(fix, isB, 9.2, 16.5, 47.2, 19.5, 17.8, 60.8, C.porcShade);
+        addBathCyl(fix, isB, 19.5, 15.8, 54.0, 19.5, 16.55, 54.0, 5.3, 5.3, 14, [0.56, 0.80, 0.94, 1]);
         out.fixtures = fix.upload();
+
+        const seat = new MeshBuilder();
+        seat.addBox(0.0, -0.5, -6.8, 3.2, 0.7, 6.8, C.porcShade, C.wallEdge);
+        seat.addBox(3.2, -0.5, -6.8, 14.5, 0.7, -4.4, C.porcShade, C.wallEdge);
+        seat.addBox(3.2, -0.5, 4.4, 14.5, 0.7, 6.8, C.porcShade, C.wallEdge);
+        seat.addBox(13.2, -0.5, -5.8, 16.4, 0.7, 5.8, C.porcShade, C.wallEdge);
+        out.wc_seat = seat.upload();
       }
 
       // Roof & Ceiling LEDs
@@ -1161,6 +1174,10 @@
       const c = Math.cos(a), s = Math.sin(a);
       return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]);
     }
+    function matRz(a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]);
+    }
     function matRx(a) {
       const c = Math.cos(a), s = Math.sin(a);
       return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
@@ -1174,7 +1191,7 @@
 
     const VISIT_CFG = {
       anchors: {
-        outside: [48, 122], entry: [48, 66], wc: [39, 27], sink: [35, 61.5], mid: [62, 52], shower: [94, 30],
+        outside: [48, 122], entry: [48, 66], wc: [39, 27], sink: [35, 61.5], mid: [62, 52], shower: [94, 30], towel: [54, 24],
         sinkSpout: [16, 0, 61.5], showerHead: [95, 0, 22.5]
       },
       focusCam: { yaw: 0.56, pitch: 0.55, dist: 190, target: [63, 38, 52] },
@@ -1189,6 +1206,7 @@
         pee: '💦 બાથ A માં પેશાબ કરે છે...',
         wash: '🧼 બાથ A ના બેસિન પર હાથ ધોવે છે...',
         shower: '🚿 બાથ A માં શાવર લે છે!',
+        towel: '🧻 ટુવાલથી હાથ-મોં અને શરીર લૂછે છે!',
         exit: '🚶 ફ્રેશ થઈને આંગણામાં પાછા જાય છે...'
       }
     };
@@ -1276,6 +1294,10 @@
         wsh.addCylinder([ox*0.35, 76.5, oz*0.35], [ox*1.3, 2.0, oz*1.3 + 4.0], 0.22, 0.36, 6, h2oCol);
       }
       groups.p_water_shower = wsh.upload();
+
+      const tw = new MeshBuilder();
+      tw.addBox(-5.6, 36.5, 4.4, 5.6, 47.0, 5.9, [0.95, 0.72, 0.56, 1], edge);
+      groups.p_towel = tw.upload();
     }
     buildPersonChunks();
 
@@ -1299,10 +1321,14 @@
       let showSinkWater = false;
       let showShowerWater = false;
       let flushLean = false;
+      let seatReach = false;
       let washActive = false;
       let showerScrub = false;
+      let towelDry = false;
+      let holdingTowel = false;
       let doorGoal = 0;
       let curtainGoal = 0;
+      let seatGoal = 0;
       let phaseKey = 'enter';
 
       if (t < 1.6) {
@@ -1312,32 +1338,46 @@
         walking = u < 0.98;
         doorGoal = u < 0.85 ? Math.PI / 2 : 0;
         phaseKey = 'enter';
-      } else if (t < 3.2) {
-        const u = (t - 1.6) / 1.6;
+      } else if (t < 2.8) {
+        const u = (t - 1.6) / 1.2;
         pos = lerp2(A.entry, A.wc, u);
-        face = u < 0.82 ? [A.wc[0] - A.entry[0], A.wc[1] - A.entry[1]] : [-1, 0];
+        face = u < 0.8 ? [A.wc[0] - A.entry[0], A.wc[1] - A.entry[1]] : [-1, 0];
         walking = u < 0.96;
         phaseKey = 'pee';
-      } else if (t < 6.2) {
+      } else if (t < 3.45) {
+        // Pull toilet seat UP!
         pos = A.wc;
         face = [-1, 0];
-        showPee = (t >= 3.55 && t <= 5.65);
-        flushLean = (t > 5.75 && t <= 6.1);
+        seatReach = true;
+        seatGoal = 1.45;
         phaseKey = 'pee';
-      } else if (t < 7.5) {
-        const u = (t - 6.2) / 1.3;
+      } else if (t < 5.75) {
+        pos = A.wc;
+        face = [-1, 0];
+        seatGoal = 1.45;
+        showPee = (t >= 3.6 && t <= 5.6);
+        phaseKey = 'pee';
+      } else if (t < 6.45) {
+        // Put toilet seat back DOWN + flush
+        pos = A.wc;
+        face = [-1, 0];
+        seatGoal = 0;
+        flushLean = true;
+        phaseKey = 'pee';
+      } else if (t < 7.65) {
+        const u = (t - 6.45) / 1.2;
         pos = lerp2(A.wc, A.sink, u);
         face = u < 0.78 ? [A.sink[0] - A.wc[0], A.sink[1] - A.wc[1]] : [-1, 0];
         walking = u < 0.96;
         phaseKey = 'wash';
-      } else if (t < 10.3) {
+      } else if (t < 10.35) {
         pos = A.sink;
         face = [-1, 0];
         washActive = true;
-        showSinkWater = (t >= 7.75 && t <= 10.05);
+        showSinkWater = (t >= 7.9 && t <= 10.1);
         phaseKey = 'wash';
       } else if (t < 12.2) {
-        const u = (t - 10.3) / 1.9;
+        const u = (t - 10.35) / 1.85;
         if (u < 0.45) {
           const k = u / 0.45;
           pos = lerp2(A.sink, A.mid, k);
@@ -1359,23 +1399,32 @@
         showerScrub = true;
         showShowerWater = (t >= 12.4 && t <= 15.6);
         phaseKey = 'shower';
-      } else if (t < 17.6) {
-        const u = (t - 15.8) / 1.8;
+      } else if (t < 17.0) {
+        // Step out of shower over to W-3 towel rack
+        const u = (t - 15.8) / 1.2;
         curtainGoal = 0.0;
-        if (u < 0.5) {
-          const k = u / 0.5;
-          pos = lerp2(A.shower, A.mid, k);
-          face = [A.mid[0] - A.shower[0], A.mid[1] - A.shower[1]];
-        } else {
-          const k = (u - 0.5) / 0.5;
-          pos = lerp2(A.mid, A.entry, k);
-          face = [A.entry[0] - A.mid[0], A.entry[1] - A.mid[1]];
-        }
+        showerMode = true;
+        pos = lerp2(A.shower, A.towel, u);
+        face = u < 0.8 ? [A.towel[0] - A.shower[0], A.towel[1] - A.shower[1]] : [0, -1];
+        walking = u < 0.95;
+        phaseKey = 'towel';
+      } else if (t < 19.3) {
+        // Grab towel and dry off!
+        pos = A.towel;
+        face = [0, -1];
+        showerMode = (t < 19.05);
+        holdingTowel = (t >= 17.15 && t <= 19.05);
+        towelDry = holdingTowel;
+        phaseKey = 'towel';
+      } else if (t < 20.4) {
+        const u = (t - 19.3) / 1.1;
+        pos = lerp2(A.towel, A.entry, u);
+        face = [A.entry[0] - A.towel[0], A.entry[1] - A.towel[1]];
         walking = true;
-        if (u > 0.72) doorGoal = Math.PI / 2;
+        if (u > 0.6) doorGoal = Math.PI / 2;
         phaseKey = 'exit';
       } else {
-        const u = Math.min(1, (t - 17.6) / 1.5);
+        const u = Math.min(1, (t - 20.4) / 1.5);
         pos = lerp2(A.entry, A.outside, u);
         face = [0, 1];
         walking = u < 0.95;
@@ -1387,20 +1436,21 @@
         x: pos[0], z: pos[1],
         yaw: Math.atan2(face[0], face[1]),
         walking, showerMode, showPee, showSinkWater, showShowerWater,
-        flushLean, washActive, showerScrub, doorGoal, curtainGoal, phaseKey
+        flushLean, seatReach, washActive, showerScrub, towelDry, holdingTowel,
+        doorGoal, curtainGoal, seatGoal, phaseKey
       };
     }
 
     function drawVisitOpaque(mvp, v, t) {
-      const bob = v.walking ? Math.abs(Math.sin(t * 10)) * 1.1 : (v.showerScrub ? Math.abs(Math.sin(t * 8)) * 0.8 : 0);
+      const bob = v.walking ? Math.abs(Math.sin(t * 10)) * 1.1 : ((v.showerScrub || v.towelDry) ? Math.abs(Math.sin(t * 8)) * 0.7 : 0);
       const legSwing = v.walking ? Math.sin(t * 10) * 0.52 : 0;
       let armL = v.walking ? -Math.sin(t * 10) * 0.45 : 0;
       let armR = v.walking ? Math.sin(t * 10) * 0.45 : 0;
       let headRx = 0;
 
       if (v.phaseKey === 'pee' && !v.walking) {
-        armL = -0.30; armR = -0.52; headRx = 0.25;
-        if (v.flushLean) { armR = -1.25; }
+        if (v.seatReach || v.flushLean) { armR = -1.25; armL = -0.35; headRx = 0.30; }
+        else { armL = -0.30; armR = -0.52; headRx = 0.25; }
       } else if (v.washActive) {
         armL = -1.15 + Math.sin(t * 15) * 0.16;
         armR = -1.15 - Math.sin(t * 15) * 0.16;
@@ -1409,6 +1459,10 @@
         armL = -2.25 + Math.sin(t * 13) * 0.35;
         armR = -2.25 - Math.sin(t * 13) * 0.35;
         headRx = Math.sin(t * 6) * 0.14;
+      } else if (v.towelDry) {
+        armL = -1.45 + Math.sin(t * 14) * 0.32;
+        armR = -1.45 - Math.sin(t * 14) * 0.32;
+        headRx = Math.sin(t * 7) * 0.15;
       }
 
       const torsoMesh = v.showerMode ? groups.p_torso_s : groups.p_torso_c;
@@ -1421,6 +1475,9 @@
       drawChunk(armMesh, mvp, makePartMatrix(v.x, bob, v.z, v.yaw, -7.4, 48.5, 0, armR), false);
       drawChunk(legMesh, mvp, makePartMatrix(v.x, bob, v.z, v.yaw,  3.1, 29.0, 0, legSwing), false);
       drawChunk(legMesh, mvp, makePartMatrix(v.x, bob, v.z, v.yaw, -3.1, 29.0, 0, -legSwing), false);
+      if (v.holdingTowel) {
+        drawChunk(groups.p_towel, mvp, makePartMatrix(v.x, bob + Math.sin(t * 7) * 1.4, v.z, v.yaw + Math.sin(t * 14) * 0.14, 0, 0, 0, 0), false);
+      }
     }
 
     function drawVisitEffects(mvp, v, t) {
@@ -1438,7 +1495,6 @@
       }
     }
 
-
     const PINS = [
       { id: 'બાથ A',    pos: [63, 46, 45],    zone: 'ડાબી બાજુ',   title: 'બાથરૂમ A (મૂળ)',        spec: 'બહારનું માપ 126" × 90" (અંદર 108" × 72") · છત H=96"' },
       { id: 'બાથ B',    pos: [297, 46, 45],   zone: 'જમણી બાજુ',   title: 'બાથરૂમ B (મિરર્ડ)',     spec: 'બહારનું માપ 126" × 90" (અંદર 108" × 72") · ડાબું/જમણું મિરર્ડ' },
@@ -1448,8 +1504,8 @@
       { id: 'બાલ્દી નળ', pos: [144, 24, 11],   zone: 'યુટિલિટી',    title: 'બાલ્દી માટે નળ*',         spec: 'બાથ A યુટિલિટી ખૂણાથી 18" · ઊંચાઈ H=24" AFF (સૂચિત)' },
       { id: 'હોઝ નળ',    pos: [216, 24, 11],   zone: 'યુટિલિટી',    title: 'હોઝ પાઇપ નળ*',           spec: 'બાથ B યુટિલિટી ખૂણાથી 18" · ઊંચાઈ H=24" AFF (સૂચિત)' },
       { id: 'ડ્રેઇન',    pos: [180, 3, 87.5],  zone: 'યુટિલિટી',    title: 'લિનિયર ડ્રેઇન*',         spec: 'યુટિલિટી અને આંગણાની વચ્ચે આગળના ભાગે' },
-      { id: 'A-SW01',    pos: [67.5, 48, 90],  zone: 'બાથ A',      title: 'બાથ A છતની સ્વીચ',       spec: 'W-1 ની બહાર · W-4 થી X=58.5" · H=48" AFF · L1+L2+L3' },
-      { id: 'B-SW01',    pos: [292.5, 48, 90], zone: 'બાથ B',      title: 'બાથ B છતની સ્વીચ',       spec: 'W-1 ની બહાર · મિરર્ડ (X=292.5") · H=48" AFF · L1+L2+L3' },
+      { id: 'A-SW01',    pos: [67.5, 48, 80.5],zone: 'બાથ A',      title: 'બાથ A છતની સ્વીચ',       spec: 'W-1 ની અંદર · W-4 થી X=58.5" · H=48" AFF · L1+L2+L3' },
+      { id: 'B-SW01',    pos: [292.5, 48, 80.5],zone: 'બાથ B',     title: 'બાથ B છતની સ્વીચ',       spec: 'W-1 ની અંદર · મિરર્ડ (X=292.5") · H=48" AFF · L1+L2+L3' },
       { id: 'A-G*',      pos: [20, 61, 98],    zone: 'બાથ A',      title: 'બાથ A બહારનું ગીઝર',     spec: 'દરવાજાની W-4 બાજુ W-1 ની બહાર · બહાર ખુલતા દરવાજાથી દૂર' },
       { id: 'B-G*',      pos: [340, 61, 98],   zone: 'બાથ B',      title: 'બાથ B બહારનું ગીઝર',     spec: 'દરવાજાની W-4 બાજુ W-1 ની બહાર · બહાર ખુલતા દરવાજાથી દૂર' },
     ];
@@ -1604,7 +1660,7 @@
       visitFrame = null;
       if (visitActive) {
         const elapsed = (performance.now() - visitStart) * 0.001;
-        if (elapsed >= 19.1) {
+        if (elapsed >= 21.9) {
           visitActive = false;
           state.doorGoal = 0;
           state.curtainOpen = true;
@@ -1657,6 +1713,12 @@
       } else {
         state.curtainFactor = state.curtainGoal;
       }
+      const seatGoal = visitFrame ? visitFrame.seatGoal : 0;
+      if (Math.abs(seatGoal - state.wcSeatAngle) > 0.004) {
+        state.wcSeatAngle += (seatGoal - state.wcSeatAngle) * 0.22;
+      } else {
+        state.wcSeatAngle = seatGoal;
+      }
 
       const light = isLightTheme();
       if (light) gl.clearColor(0.95, 0.96, 0.97, 1);
@@ -1695,6 +1757,10 @@
       const renderBath = (b, bVis, isB) => {
         drawChunk(b.floor, mvp, IDENTITY, false);
         drawChunk(b.fixtures, mvp, IDENTITY, false);
+        const seatMat = isB
+          ? matT(341.0, 17.2, 27.0)
+          : M4.mul(matT(19.0, 17.2, 27.0), matRz(state.wcSeatAngle));
+        drawChunk(b.wc_seat, mvp, isB ? M4.mul(seatMat, matRy(Math.PI)) : seatMat, false);
 
         if (state.showRoof) {
           drawChunk(b.roof, mvp, IDENTITY, false);
@@ -1716,6 +1782,9 @@
         drawWall(bVis.w1, b.w1_full, b.w1_tile, b.w1_grid, b.w1_stub);
         drawWall(bVis.w2, b.w2_full, b.w2_tile, b.w2_grid, b.w2_stub);
         drawWall(bVis.w3, b.w3_full, b.w3_tile, b.w3_grid, b.w3_stub);
+        if (bVis.w3 && !(!isB && visitFrame && visitFrame.holdingTowel)) {
+          drawChunk(b.rack_towel, mvp, IDENTITY, false);
+        }
         drawWall(bVis.w4, b.w4_full, b.w4_tile, b.w4_grid, b.w4_stub);
 
         if (bVis.w4) {
